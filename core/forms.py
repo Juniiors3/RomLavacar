@@ -24,7 +24,7 @@ class AgendamentoForm(forms.ModelForm):
         fields = ["nome_cliente", "telefone", "veiculo", "placa", "tipo_lavagem", "data_hora"]
         widgets = {
             "nome_cliente": forms.TextInput(attrs={"autocomplete": "name"}),
-            "telefone": forms.TelInput(attrs={"autocomplete": "tel"}),
+            "telefone": forms.TextInput(attrs={"autocomplete": "tel"}),
             "placa": forms.TextInput(attrs={"autocapitalize": "characters", "maxlength": 10}),
         }
 
