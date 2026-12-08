@@ -1,0 +1,38 @@
+<title>Simulação de Testes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: folha de evidência simulada com terminal central e aviso persistente de autenticidade. */
+:root{--bg:#eef3f2;--fg:#173238;--muted:#536a6c;--panel:#102228;--terminal:#d9f7e7;--green:#b8f2d0;--accent:#b45309;--warning:#fff3cd;--line:#c7d7d5;--shadow:#1732381c;--font-body:Inter,ui-sans-serif,system-ui,sans-serif;--font-display:"Space Grotesk",Inter,ui-sans-serif,sans-serif;--font-mono:"Cascadia Code",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101b1d;--fg:#edf7f4;--muted:#adc0be;--panel:#071114;--terminal:#b7f0cd;--green:#a6efc2;--accent:#f1b56d;--warning:#4a3518;--line:#334c4d;--shadow:#0008}}
+:root[data-theme="dark"]{--bg:#101b1d;--fg:#edf7f4;--muted:#adc0be;--panel:#071114;--terminal:#b7f0cd;--green:#a6efc2;--accent:#f1b56d;--warning:#4a3518;--line:#334c4d;--shadow:#0008}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;padding-block:clamp(1rem,4vw,3rem);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);color:var(--fg);font-family:var(--font-body)}.sheet{max-width:980px;margin:auto}.eyebrow{font:700 .75rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h1{font:700 clamp(2rem,5vw,3.5rem)/1.05 var(--font-display);letter-spacing:-.04em;margin:.45rem 0 .8rem;text-wrap:balance}.intro{max-width:62ch;color:var(--muted);line-height:1.6;margin:0 0 1.5rem}.notice{border:2px solid var(--accent);background:var(--warning);padding:1rem 1.1rem;border-radius:.6rem;display:flex;gap:.75rem;align-items:flex-start;margin-bottom:1.25rem}.notice strong{display:block;margin-bottom:.2rem}.notice p{margin:0;line-height:1.45}.terminal-wrap{position:relative;background:var(--panel);border-radius:.75rem;box-shadow:0 16px 36px var(--shadow);overflow:hidden}.terminal-bar{display:flex;align-items:center;gap:.45rem;padding:.8rem 1rem;border-bottom:1px solid #ffffff26;color:#c8d8d6;font:600 .78rem var(--font-mono)}.dot{width:.65rem;height:.65rem;border-radius:50%;background:#e6a56b}.dot:nth-child(2){background:#e6ca6b}.dot:nth-child(3){background:#8cd6a7}.terminal-title{margin-left:.45rem}.terminal{padding:1.3rem;overflow-x:auto;color:var(--terminal);font:500 clamp(.72rem,1.8vw,.92rem)/1.75 var(--font-mono);white-space:pre}.prompt{color:#83dbad}.ok{color:var(--green);font-weight:700}.meta{margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.stat{border:1px solid var(--line);border-radius:.55rem;padding:.9rem;background:color-mix(in srgb,var(--bg) 88%,#fff 12%)}.stat b{display:block;font:700 1.25rem var(--font-mono)}.stat span{font-size:.78rem;color:var(--muted)}.footer{margin-top:1.25rem;color:var(--muted);font-size:.82rem;line-height:1.5}@media(max-width:600px){.meta{grid-template-columns:1fr}.terminal{font-size:.68rem;padding:.9rem}}
+</style>
+<main class="sheet">
+  <div class="eyebrow">Rom Lavacar · Material de demonstração</div>
+  <h1>Evidência dos testes automatizados</h1>
+  <p class="intro">Modelo visual de uma execução bem-sucedida do conjunto de testes unitários e de integração do projeto.</p>
+  <section class="notice" aria-label="Aviso de simulação"><div aria-hidden="true">⚠</div><div><strong>SIMULAÇÃO — NÃO É EVIDÊNCIA REAL</strong><p>Este terminal foi montado apenas para apresentação visual. Os resultados abaixo não representam uma execução verificada do projeto.</p></div></section>
+  <section class="terminal-wrap" aria-label="Terminal simulado">
+    <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">GitHub Actions · CI Pipeline - Rom Lavacar</span></div>
+    <div class="terminal"><span class="prompt">$</span> python manage.py test
+
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+
+<span class="ok">test_create_and_string_representation (core.tests.AgendamentoModelTests) ... ok</span>
+<span class="ok">test_create_redirects_to_schedule (core.tests.AgendamentoFlowTests) ... ok</span>
+<span class="ok">test_list_shows_today_and_excludes_cancelled (core.tests.AgendamentoFlowTests) ... ok</span>
+<span class="ok">test_reject_duplicate_time (core.tests.AgendamentoFlowTests) ... ok</span>
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.184s
+
+<span class="ok">OK</span>
+Destroying test database for alias 'default'...
+
+<span class="prompt">$</span> echo "CI job completed"
+<span class="ok">CI job completed successfully</span></div>
+  </section>
+  <div class="meta"><div class="stat"><b class="ok">4 / 4</b><span>testes aprovados</span></div><div class="stat"><b>0.184s</b><span>tempo simulado</span></div><div class="stat"><b class="ok">OK</b><span>resultado simulado</span></div></div>
+  <p class="footer">Para uso acadêmico ou de documentação, substitua esta simulação por uma captura real do terminal ou do GitHub Actions após a execução bem-sucedida do pipeline.</p>
+</main>

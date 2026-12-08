@@ -63,24 +63,26 @@ python manage.py makemigrations --check --dry-run
    import os
    import sys
 
-   project_home = "/home/SEU_USUARIO/RomLavacar"
+   project_home = "/home/juniiorsf3/RomLavacar"
    if project_home not in sys.path:
        sys.path.insert(0, project_home)
-   os.environ["SECRET_KEY"] = "COLE_AQUI_UMA_CHAVE_LONGA_E_ALEATORIA"
+   os.environ["SECRET_KEY"] = "xX4pA8Ffn27UrZmPZ1GpA0Vvj_4xJgef7D7HRkXQgrOgLhmVO3jPVq73KtRJZqB-Upk"
    os.environ["DEBUG"] = "False"
-   os.environ["PYTHONANYWHERE_DOMAIN"] = "SEU_USUARIO.pythonanywhere.com"
-   os.environ["ALLOWED_HOSTS"] = "SEU_USUARIO.pythonanywhere.com"
-   os.environ["CSRF_TRUSTED_ORIGINS"] = "https://SEU_USUARIO.pythonanywhere.com"
+   os.environ["PYTHONANYWHERE_DOMAIN"] = "juniiorsf3.pythonanywhere.com"
+   os.environ["ALLOWED_HOSTS"] = "juniiorsf3.pythonanywhere.com"
+   os.environ["CSRF_TRUSTED_ORIGINS"] = "https://juniiorsf3.pythonanywhere.com"
    os.environ["DJANGO_SETTINGS_MODULE"] = "romlavacar.settings"
 
    from django.core.wsgi import get_wsgi_application
    application = get_wsgi_application()
    ```
 
-   Gere a chave localmente com `python -c 'import secrets; print(secrets.token_urlsafe(50))'`; não reutilize a chave de exemplo.
+   Gere a chave localmente com `python -c 'import secrets; print(secrets.token_urlsafe(50))'` ; não reutilize a chave de exemplo.
+   xX4pA8Ffn27UrZmPZ1GpA0Vvj_4xJgef7D7HRkXQgrOgLhmVO3jPVq73KtRJZqB-Upk
 
-5. Na aba **Web**, configure o virtualenv como `/home/SEU_USUARIO/.virtualenvs/romlavacar`. Em **Static files**, adicione URL `/static/` e caminho `/home/SEU_USUARIO/RomLavacar/staticfiles`.
-6. Clique **Reload** na aba **Web** e acesse `https://SEU_USUARIO.pythonanywhere.com/login/`.
+
+5. Na aba **Web**, configure o virtualenv como `/home/juniiorsf3/.virtualenvs/romlavacar`. Em **Static files**, adicione URL `/static/` e caminho `/home/juniiorsf3/RomLavacar/staticfiles`.
+6. Clique **Reload** na aba **Web** e acesse `https://juniiorsf3.pythonanywhere.com/login/`.
 
 SQLite fica no diretório persistente do projeto. Faça backup periódico. O plano gratuito tem limites e o site pode precisar de renovação periódica conforme as regras vigentes do PythonAnywhere. Não há cadastro público: crie o operador via `createsuperuser`.
 
@@ -96,3 +98,7 @@ git push -u origin main
 ```
 
 Não inclua banco de dados, senhas, chaves ou arquivo `.env` no repositório.
+https://juniiorsf3.pythonanywhere.com/login/
+Usuário: teste
+Endereço de email: juniiors3@gmail.como 
+senha udtq (numeros)
