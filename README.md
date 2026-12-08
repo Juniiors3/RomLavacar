@@ -38,20 +38,51 @@ python manage.py test
 python manage.py makemigrations --check --dry-run
 ```
 
-## Deploy no Render
+## Deploy no PythonAnywhere (conta gratuita)
 
-1. Envie este repositório para o GitHub com os arquivos `render.yaml` e `build.sh`.
-2. No Render, crie um **Blueprint** apontando para o repositório e aplique `render.yaml`. Ele configura o serviço web e PostgreSQL. Escolha um plano de serviço que permita acesso ao Shell para executar as etapas iniciais abaixo.
-3. O Render define `SECRET_KEY` e `DATABASE_URL`; o aplicativo lê o hostname Render automaticamente e força HTTPS, cookies seguros e CSRF confiável.
-4. Após o primeiro deploy, crie um operador pelo **Shell** do serviço web:
+1. Crie uma conta no PythonAnywhere e abra um **Bash console**.
+2. Clone o repositório e instale as dependências:
 
    ```bash
+   git clone https://github.com/Juniiors3/RomLavacar.git
+   cd RomLavacar
+   python3.10 -m venv ~/.virtualenvs/romlavacar
+   source ~/.virtualenvs/romlavacar/bin/activate
+   pip install -r requirements.txt
+   python manage.py migrate
    python manage.py createsuperuser
+   python manage.py collectstatic --noinput
    ```
 
-5. Acesse `/login/` no domínio exibido pelo Render. Não há cadastro público.
+   Se `python3.10` não estiver disponível no plano, use uma versão oferecida pelo PythonAnywhere e compatível com Django 4.2.
 
-O banco gratuito do Render pode expirar ou ter limitações de retenção; escolha um plano adequado e configure backups para uso real. Não use SQLite em produção.
+3. Na aba **Web**, crie um app **Manual configuration** com a mesma versão de Python do virtualenv. O domínio gratuito será mostrado ali (`seuusuario.pythonanywhere.com`).
+4. Edite o arquivo WSGI apontado na aba **Web** e substitua o conteúdo pelo trecho abaixo, ajustando o caminho para o seu usuário:
+
+   ```python
+   import os
+   import sys
+
+   project_home = "/home/SEU_USUARIO/RomLavacar"
+   if project_home not in sys.path:
+       sys.path.insert(0, project_home)
+   os.environ["SECRET_KEY"] = "COLE_AQUI_UMA_CHAVE_LONGA_E_ALEATORIA"
+   os.environ["DEBUG"] = "False"
+   os.environ["PYTHONANYWHERE_DOMAIN"] = "SEU_USUARIO.pythonanywhere.com"
+   os.environ["ALLOWED_HOSTS"] = "SEU_USUARIO.pythonanywhere.com"
+   os.environ["CSRF_TRUSTED_ORIGINS"] = "https://SEU_USUARIO.pythonanywhere.com"
+   os.environ["DJANGO_SETTINGS_MODULE"] = "romlavacar.settings"
+
+   from django.core.wsgi import get_wsgi_application
+   application = get_wsgi_application()
+   ```
+
+   Gere a chave localmente com `python -c 'import secrets; print(secrets.token_urlsafe(50))'`; não reutilize a chave de exemplo.
+
+5. Na aba **Web**, configure o virtualenv como `/home/SEU_USUARIO/.virtualenvs/romlavacar`. Em **Static files**, adicione URL `/static/` e caminho `/home/SEU_USUARIO/RomLavacar/staticfiles`.
+6. Clique **Reload** na aba **Web** e acesse `https://SEU_USUARIO.pythonanywhere.com/login/`.
+
+SQLite fica no diretório persistente do projeto. Faça backup periódico. O plano gratuito tem limites e o site pode precisar de renovação periódica conforme as regras vigentes do PythonAnywhere. Não há cadastro público: crie o operador via `createsuperuser`.
 
 ## GitHub
 
