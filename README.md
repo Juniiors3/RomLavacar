@@ -38,15 +38,20 @@ python manage.py test
 python manage.py makemigrations --check --dry-run
 ```
 
-## Segurança antes de produção
+## Deploy no Render
 
-O projeto está preparado para desenvolvimento local e publicação do código no GitHub. Antes de expor a aplicação na internet:
+1. Envie este repositório para o GitHub com os arquivos `render.yaml` e `build.sh`.
+2. No Render, crie um **Blueprint** apontando para o repositório e aplique `render.yaml`. Ele configura o serviço web e PostgreSQL. Escolha um plano de serviço que permita acesso ao Shell para executar as etapas iniciais abaixo.
+3. O Render define `SECRET_KEY` e `DATABASE_URL`; o aplicativo lê o hostname Render automaticamente e força HTTPS, cookies seguros e CSRF confiável.
+4. Após o primeiro deploy, crie um operador pelo **Shell** do serviço web:
 
-1. Defina `DEBUG=False` e leia `SECRET_KEY` e `ALLOWED_HOSTS` de variáveis de ambiente.
-2. Configure HTTPS, cookies seguros, política de hosts e proteção CSRF para o domínio publicado.
-3. Use PostgreSQL para implantação multiusuário e configure backups. SQLite é a escolha do MVP local.
-4. Configure coleta de arquivos estáticos com `collectstatic` e um servidor WSGI/ASGI de produção.
-5. O login do operador depende de usuário criado via `createsuperuser` ou admin; não existe cadastro público.
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+5. Acesse `/login/` no domínio exibido pelo Render. Não há cadastro público.
+
+O banco gratuito do Render pode expirar ou ter limitações de retenção; escolha um plano adequado e configure backups para uso real. Não use SQLite em produção.
 
 ## GitHub
 
